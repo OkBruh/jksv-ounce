@@ -1,0 +1,52 @@
+#pragma once
+#include "data/TitleInfo.hpp"
+
+#include <cstdint>
+#include <switch.h>
+
+namespace fs
+{
+    // clang-format off
+    struct SaveMetaData
+    {
+        uint32_t    magic{};
+        uint8_t     revision{};
+        uint64_t    applicationID{};
+        AccountUid  accountID{};
+        uint64_t    systemSaveID{};
+        uint8_t     saveDataType{};
+        uint8_t     saveDataRank{};
+        uint16_t    saveDataIndex{};
+        uint64_t    ownerID{};
+        uint64_t    timestamp{};
+        uint32_t    flags{};
+        int64_t     saveDataSize{};
+        int64_t     journalSize{};
+        uint64_t    commitID{};
+        uint8_t     saveDataSpaceID{};
+    } __attribute__((packed));
+    // clang-format on
+
+    /// @brief This is the magic value written to the beginning.
+    constexpr uint32_t SAVE_META_MAGIC = 0x56534B4A;
+
+    /// @brief Magic for an SVI entry that carries the full control data layout.
+    ///
+    /// The original SVI payload is a NACP plus libnx's 128 KiB icon field, which
+    /// truncates a 384x384 Switch 2 icon. Those entries add a u32 icon size
+    /// between the application ID and the NACP, and then the whole icon.
+    constexpr uint32_t SAVE_META_MAGIC_SWITCH2 = 0x3256534A;
+
+    /// @brief This is the filename used for the save data meta info.
+    inline constexpr std::string_view NAME_SAVE_META = ".nx_save_meta.bin";
+
+    inline constexpr ssize_t SIZE_SAVE_META = sizeof(fs::SaveMetaData);
+
+    /// @brief Didn't feel like a whole new file just for this. Fills an fs::SaveMetaData struct.
+    bool fill_save_meta_data(const FsSaveDataInfo *saveInfo, SaveMetaData &meta) noexcept;
+
+    /// @brief Processes the save meta data and applies it to the passed saveInfo pointer.
+    /// @param saveInfo FsSaveDataInfo to apply the meta to.
+    /// @param meta Save meta data to apply.
+    bool process_save_meta_data(const FsSaveDataInfo *saveInfo, const SaveMetaData &meta) noexcept;
+} // namespace fs

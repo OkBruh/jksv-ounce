@@ -1,0 +1,30 @@
+build/
+.vscode/
+*.cbp
+*.layout
+
+.idea/
+cmake-build-debug/
+
+# build artifacts
+JKSV.elf
+JKSV.lst
+JKSV.nacp
+JKSV.nro
+JKSV.nso
+JKSV.pfs0
+
+#sometimes I give jksv to people and forget about this.
+JKSV.zip
+JKSV.nro.zip
+# Switch 2 port: build outputs. The libraries build inside their own trees.
+build/
+Libraries/FsLib/Switch/FsLib/release/
+Libraries/FsLib/Switch/FsLib/debug/
+Libraries/FsLib/Switch/FsLib/lib/
+Libraries/SDLLib/SDL/release/
+Libraries/SDLLib/SDL/debug/
+Libraries/SDLLib/SDL/lib/
+romfs/Text/
+JKSV.lst
+JKSV.map
